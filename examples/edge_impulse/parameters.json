@@ -1,0 +1,104 @@
+{
+    "version": 1,
+    "type": "machine-learning",
+    "info": {
+        "name": "Timestral embedding + classification head",
+        "description": "Time-series classification: frozen Timestral foundation-model embedding of Raw-block windows with a small trained head. Exports one ONNX model for cloud inference.",
+        "operatesOn": "other",
+        "indRequiresGpu": false,
+        "repositoryUrl": "https://github.com/yanedge/timestral"
+    },
+    "parameters": [
+        {
+            "name": "Timestral model",
+            "value": "Timestral-5M",
+            "type": "select",
+            "valid": [
+                {
+                    "label": "5M (21 MB)",
+                    "value": "Timestral-5M"
+                },
+                {
+                    "label": "28M (111 MB)",
+                    "value": "Timestral-28M"
+                },
+                {
+                    "label": "123M (490 MB)",
+                    "value": "Timestral-123M"
+                },
+                {
+                    "label": "209M (837 MB)",
+                    "value": "Timestral-209M"
+                }
+            ],
+            "help": "Frozen backbone. Larger models embed better and run slower.",
+            "param": "model"
+        },
+        {
+            "name": "Sensor axes",
+            "value": "3",
+            "type": "int",
+            "help": "Number of axes in the Raw block (the Timestral variates).",
+            "param": "axes"
+        },
+        {
+            "name": "Layers",
+            "value": "mid,last",
+            "type": "string",
+            "help": "Hidden layers fed to the head: comma list of indices or first/mid/last.",
+            "param": "layers"
+        },
+        {
+            "name": "Time pooling",
+            "value": "mean,max",
+            "type": "string",
+            "help": "Pooling over patches: comma list of mean, max, last.",
+            "param": "pool"
+        },
+        {
+            "name": "Per-axis mean/std",
+            "value": "yes",
+            "type": "select",
+            "valid": [
+                {
+                    "label": "Yes",
+                    "value": "yes"
+                },
+                {
+                    "label": "No",
+                    "value": "no"
+                }
+            ],
+            "help": "Add each axis's mean and std to the head. The Timestral scaler removes signal level, which can carry orientation.",
+            "param": "stats"
+        },
+        {
+            "name": "Projection width",
+            "value": "16",
+            "type": "int",
+            "help": "Width of the per-axis projection in the head.",
+            "param": "k"
+        },
+        {
+            "name": "Number of training cycles",
+            "value": "100",
+            "type": "int",
+            "help": "Epochs of head training on cached embeddings (fast).",
+            "param": "epochs"
+        },
+        {
+            "name": "Learning rate",
+            "value": "0.001",
+            "type": "float",
+            "help": "AdamW learning rate.",
+            "param": "learning-rate"
+        },
+        {
+            "name": "Dropout",
+            "value": "0.3",
+            "type": "float",
+            "help": "Dropout before the output layer.",
+            "param": "dropout"
+        }
+    ]
+}

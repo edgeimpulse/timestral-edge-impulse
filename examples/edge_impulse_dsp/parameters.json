@@ -1,0 +1,62 @@
+{
+    "version": 1,
+    "type": "dsp",
+    "info": {
+        "title": "Timestral embedding",
+        "author": "Timestral",
+        "description": "Frozen Timestral foundation-model embedding of a sensor window: time-pooled hidden states per axis, as features for any classifier.",
+        "name": "Timestral embedding",
+        "cppType": "timestral_embedding",
+        "preferConvolution": false,
+        "visualization": "dimensionalityReduction",
+        "experimental": false,
+        "latestImplementationVersion": 1,
+        "port": 4446
+    },
+    "parameters": [
+        {
+            "group": "Embedding",
+            "items": [
+                {
+                    "name": "Timestral model",
+                    "value": "Timestral-5M",
+                    "type": "select",
+                    "valid": [
+                        {
+                            "label": "5M (D = 192)",
+                            "value": "Timestral-5M"
+                        },
+                        {
+                            "label": "28M (D = 384)",
+                            "value": "Timestral-28M"
+                        },
+                        {
+                            "label": "123M",
+                            "value": "Timestral-123M"
+                        },
+                        {
+                            "label": "209M",
+                            "value": "Timestral-209M"
+                        }
+                    ],
+                    "help": "Frozen backbone. Features per window = layers x axes x D x pools.",
+                    "param": "model"
+                },
+                {
+                    "name": "Layers",
+                    "value": "last",
+                    "type": "string",
+                    "help": "Hidden layers to output: comma list of indices or first/mid/last.",
+                    "param": "layers"
+                },
+                {
+                    "name": "Time pooling",
+                    "value": "mean",
+                    "type": "string",
+                    "help": "Pooling over patches: comma list of mean, max, last.",
+                    "param": "pool"
+                }
+            ]
+        }
+    ]
+}
