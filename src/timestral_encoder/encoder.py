@@ -34,6 +34,7 @@ from timestral.masks import (
     group_first_observed_patch,
 )
 from timestral.model import TimestralModel
+from timestral_encoder.revisions import WEIGHTS
 
 POOL_MODES = ("mean", "max", "last")
 
@@ -81,6 +82,8 @@ class TimestralEncoder(nn.Module):
         **load_kwargs,
     ) -> "TimestralEncoder":
         """Load a checkpoint like :meth:`TimestralForecaster.from_pretrained`."""
+        if str(path_or_repo_id) in WEIGHTS:  # pinned checkpoint unless the caller passes `revision`
+            load_kwargs.setdefault("revision", WEIGHTS[str(path_or_repo_id)])
         model = load_model(path_or_repo_id, device=device, **load_kwargs)
         return cls(model.eval(), max_context=max_context, normalize=normalize)
 
